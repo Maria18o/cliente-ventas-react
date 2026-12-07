@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { MotionConfig } from 'motion/react';
+import { SeccionAnalisisIA } from './components/analisis/SeccionAnalisisIA';
 import { PantallaLogin } from './components/auth/PantallaLogin';
 import { SeccionClientes } from './components/clientes/SeccionClientes';
 import { MarcoAplicacion } from './components/layout/MarcoAplicacion';
@@ -11,19 +12,38 @@ import type { SeccionActiva } from './types/api';
 function ContenidoPrincipal() {
   const { estaAutenticado } = useAuth();
   const [seccionActiva, setSeccionActiva] = useState<SeccionActiva>('productos');
+  const [productoDestacadoId, setProductoDestacadoId] = useState<number | null>(
+    null
+  );
 
   if (!estaAutenticado) {
     return <PantallaLogin />;
   }
 
+  const irAProducto = (productoId: number) => {
+    setProductoDestacadoId(productoId);
+    setSeccionActiva('productos');
+  };
+
   return (
     <MarcoAplicacion
       seccionActiva={seccionActiva}
-      alCambiarSeccion={setSeccionActiva}
+      alCambiarSeccion={(seccion) => {
+        setProductoDestacadoId(null);
+        setSeccionActiva(seccion);
+      }}
     >
-      {seccionActiva === 'productos' && <SeccionProductos />}
+      {seccionActiva === 'productos' && (
+        <SeccionProductos
+          productoDestacadoId={productoDestacadoId}
+          alLimpiarProductoDestacado={() => setProductoDestacadoId(null)}
+        />
+      )}
       {seccionActiva === 'clientes' && <SeccionClientes />}
       {seccionActiva === 'ventas' && <SeccionVentas />}
+      {seccionActiva === 'analisis-ia' && (
+        <SeccionAnalisisIA alIrAProducto={irAProducto} />
+      )}
     </MarcoAplicacion>
   );
 }

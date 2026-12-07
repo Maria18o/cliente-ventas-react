@@ -92,4 +92,23 @@ export interface RespuestaPaginada<T> {
   results: T[];
 }
 
-export type SeccionActiva = 'productos' | 'clientes' | 'ventas';
+export type PrioridadRecomendacion = 'alta' | 'media' | 'baja';
+
+export interface RecomendacionIA {
+  producto: string | null;
+  producto_id: number | null;
+  accion: string;
+  prioridad: PrioridadRecomendacion;
+}
+
+export interface InformeIA {
+  id: number;
+  creado: string;
+  creado_por: string | number | null;
+  modelo: string;
+  periodo_dias: number;
+  resumen: string;
+  recomendaciones: RecomendacionIA[];
+}
+
+export type SeccionActiva = 'productos' | 'clientes' | 'ventas' | 'analisis-ia';

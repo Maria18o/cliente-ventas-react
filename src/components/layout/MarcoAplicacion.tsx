@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import {
+  BarChart3,
   LogOut,
   Package,
   ReceiptText,
@@ -23,6 +24,7 @@ const ELEMENTOS_NAVEGACION: Array<{
   { id: 'productos', etiqueta: 'Productos', icono: Package },
   { id: 'clientes', etiqueta: 'Clientes', icono: Users },
   { id: 'ventas', etiqueta: 'Ventas', icono: ReceiptText },
+  { id: 'analisis-ia', etiqueta: 'Análisis con IA', icono: BarChart3 },
 ];
 
 /**

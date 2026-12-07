@@ -22,10 +22,18 @@ import { ModalProducto } from './ModalProducto';
 
 type FiltroEstado = 'todos' | 'activos' | 'inactivos';
 
+interface SeccionProductosProps {
+  productoDestacadoId?: number | null;
+  alLimpiarProductoDestacado?: () => void;
+}
+
 /**
  * Sección CRUD completa para /api/productos/.
  */
-export function SeccionProductos() {
+export function SeccionProductos({
+  productoDestacadoId = null,
+  alLimpiarProductoDestacado,
+}: SeccionProductosProps) {
   const { api } = useAuth();
 
   const [productos, setProductos] = useState<Producto[]>([]);
@@ -65,6 +73,24 @@ export function SeccionProductos() {
   useEffect(() => {
     void cargarProductos();
   }, [cargarProductos]);
+
+  // Desplaza suavemente hacia el producto indicado desde "Ver producto" en Análisis con IA
+  useEffect(() => {
+    if (!productoDestacadoId || cargando || productos.length === 0) return;
+
+    const elemento = document.querySelector(
+      `[data-producto-id="${productoDestacadoId}"]`
+    );
+    if (elemento instanceof HTMLElement) {
+      elemento.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    const temporizador = window.setTimeout(() => {
+      alLimpiarProductoDestacado?.();
+    }, 3500);
+
+    return () => window.clearTimeout(temporizador);
+  }, [productoDestacadoId, cargando, productos.length, alLimpiarProductoDestacado]);
 
   const productosFiltrados = useMemo(() => {
     const termino = busqueda.trim().toLowerCase();
@@ -292,10 +318,17 @@ export function SeccionProductos() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-lineas/70 text-sm">
-                  {productosFiltrados.map((producto) => (
+                  {productosFiltrados.map((producto) => {
+                    const destacado = producto.id === productoDestacadoId;
+                    return (
                     <tr
                       key={producto.id}
-                      className="hover:bg-lavanda/35 transition-colors"
+                      data-producto-id={producto.id}
+                      className={`transition-colors ${
+                        destacado
+                          ? 'bg-coral-suave/50'
+                          : 'hover:bg-lavanda/35'
+                      }`}
                     >
                       <td className="py-3.5 px-5 font-medium text-tinta">
                         {producto.nombre}
@@ -360,15 +393,24 @@ export function SeccionProductos() {
                         </div>
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
 
             {/* Tarjetas en móvil */}
             <div className="md:hidden divide-y divide-lineas/70">
-              {productosFiltrados.map((producto) => (
-                <div key={producto.id} className="p-4 space-y-3">
+              {productosFiltrados.map((producto) => {
+                const destacado = producto.id === productoDestacadoId;
+                return (
+                <div
+                  key={producto.id}
+                  data-producto-id={producto.id}
+                  className={`p-4 space-y-3 transition-colors ${
+                    destacado ? 'bg-coral-suave/45' : ''
+                  }`}
+                >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-medium text-tinta truncate">
@@ -412,7 +454,8 @@ export function SeccionProductos() {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </>
         )}
