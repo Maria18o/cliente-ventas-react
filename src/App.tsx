@@ -3,6 +3,7 @@ import { MotionConfig } from 'motion/react';
 import { SeccionAnalisisIA } from './components/analisis/SeccionAnalisisIA';
 import { PantallaLogin } from './components/auth/PantallaLogin';
 import { SeccionClientes } from './components/clientes/SeccionClientes';
+import { SeccionGraficos } from './components/graficos/SeccionGraficos';
 import { MarcoAplicacion } from './components/layout/MarcoAplicacion';
 import { SeccionProductos } from './components/productos/SeccionProductos';
 import { SeccionVentas } from './components/ventas/SeccionVentas';
@@ -41,6 +42,7 @@ function ContenidoPrincipal() {
       )}
       {seccionActiva === 'clientes' && <SeccionClientes />}
       {seccionActiva === 'ventas' && <SeccionVentas />}
+      {seccionActiva === 'graficos' && <SeccionGraficos />}
       {seccionActiva === 'analisis-ia' && (
         <SeccionAnalisisIA alIrAProducto={irAProducto} />
       )}

@@ -3,6 +3,7 @@ import {
   BarChart3,
   LogOut,
   Package,
+  PieChart,
   ReceiptText,
   Store,
   Users,
@@ -24,6 +25,7 @@ const ELEMENTOS_NAVEGACION: Array<{
   { id: 'productos', etiqueta: 'Productos', icono: Package },
   { id: 'clientes', etiqueta: 'Clientes', icono: Users },
   { id: 'ventas', etiqueta: 'Ventas', icono: ReceiptText },
+  { id: 'graficos', etiqueta: 'Gráficos', icono: PieChart },
   { id: 'analisis-ia', etiqueta: 'Análisis con IA', icono: BarChart3 },
 ];
 

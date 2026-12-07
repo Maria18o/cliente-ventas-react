@@ -19,6 +19,7 @@ export interface Producto {
   precio: string | number;
   stock: number;
   activo: boolean;
+  categoria?: string | { id?: number; nombre?: string } | null;
 }
 
 export interface ProductoPayload {
@@ -45,6 +46,7 @@ export interface ProductoResumen {
   nombre: string;
   sku?: string;
   precio?: string | number;
+  categoria?: string | { id?: number; nombre?: string } | null;
 }
 
 export interface ClienteResumen {
@@ -111,4 +113,9 @@ export interface InformeIA {
   recomendaciones: RecomendacionIA[];
 }
 
-export type SeccionActiva = 'productos' | 'clientes' | 'ventas' | 'analisis-ia';
+export type SeccionActiva =
+  | 'productos'
+  | 'clientes'
+  | 'ventas'
+  | 'graficos'
+  | 'analisis-ia';
